@@ -1,7 +1,7 @@
 # Introduction
 
 We previously discussed one of the structural software design patterns: the [Decorator Pattern](https://allphi.eu/en/blog/decorator-pattern).
-Today, we’re diving into another well‑known pattern, one of the _creational_ one, called the *Builder pattern*.
+Today, we’re diving into another well‑known pattern, one of the _creational_ one, called the **Builder pattern**.
 
 
 # What is a Builder Design Pattern?
