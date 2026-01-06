@@ -1,7 +1,7 @@
 # Introduction
 
 We previously discussed one of the structural software design patterns: the [Decorator Pattern](https://allphi.eu/en/blog/decorator-pattern).
-Today, we’re diving into another well‑known pattern - one of the _creational_ ones - called the *Builder pattern*.
+Today, we’re diving into another well‑known pattern, one of the _creational_ one, called the *Builder pattern*.
 
 
 # What is a Builder Design Pattern?
@@ -11,7 +11,7 @@ The Builder Pattern is a creational design pattern that simplifies the construct
 # Analogy
 
 Before getting technical, let’s relate the Builder Pattern to a real-life scenario.
-Imagine you're ordering a new PC and only care about customizing a few specific components. Instead of configuring every single part — including ones you don’t understand or care about — it would be much better if the PC came with sensible defaults based on the type you choose.
+Imagine you're ordering a new PC and only care about customizing a few specific components. Instead of configuring every single part, including ones you don’t understand or care about, it would be much better if the PC came with sensible defaults based on the type you choose.
 From there, you could optionally override the parts you want to customize.
 This is exactly the kind of flexibility the Builder Pattern gives you in software development.
 
@@ -40,7 +40,46 @@ Assume we’re creating a library that runs Cron jobs. These jobs rely on severa
 * Cron Expression
 
 
-Placing all these options in one constructor - or multiple telescoping constructors - leads to unreadable, error‑prone code.
+Placing all these options in one constructor, or multiple telescoping constructors, leads to unreadable, error‑prone code.
+
+Here's how it might end up looking like:
+
+```csharp
+public SchedulerOptions(string cronExpression)
+    : this(cronExpression, DateTime.Now, DateTime.Now.AddYears(1), null, null)
+{
+}
+
+public SchedulerOptions(string cronExpression, DateTime startDate)
+    : this(cronExpression, startDate, DateTime.Now.AddYears(1), null, null)
+{
+}
+
+public SchedulerOptions(string cronExpression, DateTime startDate, DateTime endDate)
+    : this(cronExpression, startDate, endDate, null, null)
+{
+}
+
+public SchedulerOptions(string cronExpression, DateTime startDate, DateTime endDate, Action? actionToExecute)
+    : this(cronExpression, startDate, endDate, actionToExecute, null)
+{
+}
+
+public SchedulerOptions(
+    string cronExpression,
+    DateTime startDate,
+    DateTime endDate,
+    Action? actionToExecute,
+    int? numberOfTimesToExecute)
+{
+    CronExpression = cronExpression;
+    StartDate = startDate;
+    EndDate = endDate;
+    ActionToExecute = actionToExecute;
+    NumberOfTimesToExecute = numberOfTimesToExecute;
+}
+```
+
 The Builder Pattern provides a fluent, maintainable solution.
 
 ## Implementation
@@ -123,6 +162,19 @@ var options = new SchedulerOptionsBuilder("*/5 * * * *")
 If the client doesn’t call any configuration methods, the builder simply returns the default values.
 
 This approach produces clean, expressive code and makes API usage intuitive.
+
+# Fun fact
+
+As developers, we use the builder pattern more often than we realize on a daily basis, it shows up almost everywhere in modern APIs and frameworks, and we use it without consciously thinking that this is the builder pattern. Here are the most common examples:
+
+* StringBuilder
+* LINQ Query Pipelines
+* WebApplicationBuilder
+* EF Core: ModelBuilder and QueryBuilder
+* DI Configuration
+* Configuration Builders in .NET
+* FluentValidation library
+* Logging Configuration
 
 # Final Thoughts
 
